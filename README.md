@@ -22,9 +22,27 @@ Out of scope for this first implementation slice:
 ## Required toolchain
 
 - Backend: Python 3.13 managed with `uv`
-- Frontend: React managed and built with `Vite`
+- Frontend: Node.js 20.19 or newer, React managed and built with `Vite`
 
 These are required project choices, not interchangeable defaults.
+
+### Node.js on WSL
+
+If `node --version` reports Node 18, the frontend dev server will not start. Install a newer
+Node.js inside WSL before running the workspace quickstart.
+
+With `nvm`:
+
+```bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh | bash
+source ~/.bashrc
+nvm install
+node --version
+```
+
+The `nvm install` command reads `.nvmrc` and installs Node 22. If you do not use `nvm`, install
+Node.js 20.19 or newer through your preferred Linux package manager, then confirm `node --version`
+before running `npm install`.
 
 ## Repository structure
 
@@ -45,6 +63,12 @@ npm run dev
 ```
 
 This starts both the FastAPI backend and the Vite frontend together from the repository root.
+The root install uses npm workspaces, so it installs the frontend dependencies as well as the
+root development launcher.
+
+If you are running from WSL, use the WSL/Linux `node` and `npm` binaries for the install and run
+steps. Mixing Windows-installed `node_modules` with WSL can leave npm launcher files unusable.
+If you use `nvm`, run `nvm use` first to select the version from `.nvmrc`.
 
 ### Backend
 

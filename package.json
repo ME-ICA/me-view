@@ -2,10 +2,16 @@
   "name": "me-view-workspace",
   "private": true,
   "version": "0.1.0",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "workspaces": [
+    "frontend"
+  ],
   "scripts": {
-    "dev": "concurrently -k -n backend,frontend -c blue,green \"cd backend && uv run uvicorn me_view.main:app --reload --app-dir src\" \"cd frontend && npm run dev\"",
+    "dev": "node node_modules/concurrently/dist/bin/concurrently.js -k -n backend,frontend -c blue,green \"cd backend && uv run uvicorn me_view.main:app --reload --app-dir src\" \"cd frontend && node ../node_modules/vite/bin/vite.js\"",
     "dev:backend": "cd backend && uv run uvicorn me_view.main:app --reload --app-dir src",
-    "dev:frontend": "cd frontend && npm run dev"
+    "dev:frontend": "cd frontend && node ../node_modules/vite/bin/vite.js"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"
